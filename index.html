@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বিশেষ প্রশ্ন</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Hind Siliguri', Arial, sans-serif;
+            background-color: #f0f2f5;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            min-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            transition: transform 0.1s;
+        }
+
+        /* হ্যাঁ বাটন - বাম পাশে এবং সবুজ */
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        /* না বাটন - ডান পাশে এবং লাল */
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            position: absolute;
+            right: 40px; /* শুরুতে ডান দিকে থাকবে */
+        }
+
+        #message {
+            display: none;
+            color: #28a745;
+            font-size: 22px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="quizSection">
+            <h1>তুমি কি আমাকে পছন্দ করো?</h1>
+            <div class="btn-group">
+                <button id="yesBtn" onclick="showLove()">হ্যাঁ</button>
+                <button id="noBtn" onmouseover="escape()" onclick="escape()">না</button>
+            </div>
+        </div>
+
+        <div id="message">
+            <h2>তোমাকে অনেক ধন্যবাদ! ❤️</h2>
+            <p>আমিও তোমাকে অনেক পছন্দ করি।</p>
+        </div>
+    </div>
+
+    <script>
+        function escape() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // বাটনটি স্ক্রিনের যেকোনো জায়গায় চলে যাবে
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function showLove() {
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
